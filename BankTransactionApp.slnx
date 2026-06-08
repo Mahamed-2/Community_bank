@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BankTransactionApp.Api/BankTransactionApp.Api.csproj" />
+    <Project Path="src/BankTransactionApp.Application/BankTransactionApp.Application.csproj" />
+    <Project Path="src/BankTransactionApp.Domain/BankTransactionApp.Domain.csproj" />
+    <Project Path="src/BankTransactionApp.Infrastructure/BankTransactionApp.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BankTransactionApp.Tests/BankTransactionApp.Tests.csproj" />
+  </Folder>
+</Solution>
