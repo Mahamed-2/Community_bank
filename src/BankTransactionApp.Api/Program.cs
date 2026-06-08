@@ -9,11 +9,24 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // ─── Database ─────────────────────────────────────────────────────────────────
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection"),
-        sqlOptions => sqlOptions.MigrationsAssembly("BankTransactionApp.Infrastructure")
-    ));
+{
+    if (connectionString != null && (connectionString.Contains("Data Source=") || connectionString.Contains(".db")))
+    {
+        options.UseSqlite(
+            connectionString,
+            sqlOptions => sqlOptions.MigrationsAssembly("BankTransactionApp.Infrastructure")
+        );
+    }
+    else
+    {
+        options.UseSqlServer(
+            connectionString,
+            sqlOptions => sqlOptions.MigrationsAssembly("BankTransactionApp.Infrastructure")
+        );
+    }
+});
 
 // ─── Repositories (Data Access Layer) ─────────────────────────────────────────
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
